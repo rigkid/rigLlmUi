@@ -10,6 +10,7 @@
 #include "ILlmBackend.h"
 #include "LlmChat.h"
 #include "LlmModels.h"
+#include "SelectableText.h"
 #include "rigLlm.h"
 
 namespace rigkit {
@@ -83,7 +84,7 @@ void LlmPanel::drawBackendBar() {
 	ImGui::TextDisabled("asked: %s   running on: %s%s%s", requested.c_str(), actual.c_str(),
 						st.actualDevice.empty() ? "" : " / ", st.actualDevice.c_str());
 	if (!st.detail.empty()) {
-		ImGui::TextWrapped("%s", st.detail.c_str());
+		selectableTextWrapped("##llm_status_detail", st.detail);
 	}
 	if (st.lastTokPerSec > 0.0) {
 		ImGui::TextDisabled("%.1f tokens/s", st.lastTokPerSec);
@@ -134,7 +135,7 @@ void LlmPanel::drawModelStore(ILlmBackend* active) {
 		return;
 	}
 	const std::string dir = AppPaths::getSharedModelsDir("llm");
-	ImGui::TextDisabled("%s", dir.c_str());
+	selectableText("##llm_store_dir", dir, true);
 	if (ImGui::Button("Refresh") || !m_storeLoaded) {
 		m_store = llmCatalogModels(dir, {".gguf"});
 		m_storeLoaded = true;
@@ -193,8 +194,10 @@ void LlmPanel::drawTranscript() {
 	const auto lines = chat.transcriptSnapshot();
 	const float height = ImGui::GetContentRegionAvail().y;
 	ImGui::BeginChild("llm_transcript", ImVec2(0, height > 40.f ? height : 40.f), true);
-	for (const auto& line : lines) {
-		ImGui::TextWrapped("%s%s", prefixFor(line.kind), line.text.c_str());
+	for (size_t i = 0; i < lines.size(); ++i) {
+		ImGui::PushID(static_cast<int>(i));
+		selectableTextWrapped("##llm_line", std::string(prefixFor(lines[i].kind)) + lines[i].text);
+		ImGui::PopID();
 	}
 	if (m_scrollToBottom || chat.busy()) {
 		ImGui::SetScrollHereY(1.0f);
