@@ -1,0 +1,24 @@
+{
+  "name": "rigLlmUi",
+  "url": "https://github.com/rigkid/rigLlmUi.git",
+  "ref": "main",
+  "version": "0.1.0",
+  "author": "Rigkid",
+  "license": "MIT Rigkid Contributors",
+  "description": "LLM chat dock over rigLlm: pick a backend and model, start it, chat, confirm tool writes. Panel only - engines live in leaf packs.",
+  "dependencies": [
+    {
+      "name": "rigImGui",
+      "url": "https://github.com/rigkid/rigImGui.git",
+      "ref": "main"
+    },
+    {
+      "name": "rigLlm",
+      "url": "https://github.com/rigkid/rigLlm.git",
+      "ref": "main"
+    }
+  ],
+  "include_paths": [
+    "src"
+  ]
+}
