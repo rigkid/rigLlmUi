@@ -25,7 +25,7 @@ void rigLlmUi::setup() {
 		spdlog::warn("[rigLlmUi] rigLlm is not loaded - no LLM panel");
 		return;
 	}
-	Mui* mui = authorMui(*engine);
+	Mui* mui = rigImGui::mui(engine);
 	auto* wm = mui ? mui->getWindowManager() : nullptr;
 	if (!wm) {
 		spdlog::warn("[rigLlmUi] no Mui - skip LLM panel (need rigImGui)");
@@ -39,12 +39,10 @@ void rigLlmUi::setup() {
 	}
 	m_panel->bind(llm);
 
-	if (auto* ui = engine->getUiManager()) {
-		ui->registerViewAction("LLM", [wm]() {
-			const bool vis = wm->getWindowVisibility("LLM");
-			wm->setWindowVisible("LLM", !vis);
-		});
-	}
+	mui->registerViewAction("LLM", [wm]() {
+		const bool vis = wm->getWindowVisibility("LLM");
+		wm->setWindowVisible("LLM", !vis);
+	});
 	wm->showWindow("LLM");
 	spdlog::info("[rigLlmUi] setup - LLM panel registered");
 }
