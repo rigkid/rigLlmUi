@@ -41,3 +41,6 @@ warning and adds nothing.
 
 Panel only: no per-frame allocation beyond the transcript snapshot, no heavy dependencies. **Pi risk**
 belongs to the backend you start, not to this pack.
+
+[API/docs](https://rigkid.github.io/rigLlmUi/)
+
